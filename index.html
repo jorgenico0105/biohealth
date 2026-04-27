@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>BioHealth — Tu nutrición, simplificada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --primary: #2DD4BF;
+    --primary-dark: #0D9488;
+    --secondary: #E8747C;
+    --tertiary: #0D9488;
+    --neutral: #F1F5F9;
+    --dark: #0F2027;
+    --dark2: #1a2e35;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --white: #ffffff;
+    --radius: 20px;
+    --radius-sm: 12px;
+    --shadow: 0 20px 60px rgba(13,148,136,0.12);
+    --shadow-card: 0 4px 24px rgba(0,0,0,0.07);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 5%;
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(45,212,191,0.12);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 0.6rem;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800; font-size: 1.3rem; color: var(--dark);
+    text-decoration: none;
+  }
+  .nav-logo-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--primary);
+  }
+  .nav-links { display: flex; align-items: center; gap: 2rem; }
+  .nav-links a {
+    font-size: 0.9rem; font-weight: 500; color: var(--text-muted);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--primary-dark); }
+  .btn-nav {
+    background: var(--primary-dark); color: var(--white);
+    padding: 0.55rem 1.4rem; border-radius: 100px;
+    font-size: 0.88rem; font-weight: 600;
+    text-decoration: none; transition: all 0.2s;
+  }
+  .btn-nav:hover { background: var(--primary); transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 5% 5rem;
+    background: linear-gradient(135deg, #f0fdfb 0%, #f8fafc 50%, #fff1f2 100%);
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -100px; right: -100px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(45,212,191,0.18) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -80px; left: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(232,116,124,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-inner {
+    max-width: 1200px; margin: 0 auto; width: 100%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+    position: relative; z-index: 1;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(45,212,191,0.12); color: var(--primary-dark);
+    padding: 0.4rem 1rem; border-radius: 100px;
+    font-size: 0.8rem; font-weight: 600; margin-bottom: 1.5rem;
+    border: 1px solid rgba(45,212,191,0.25);
+  }
+  .hero-badge::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--primary); animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+  .hero h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    font-weight: 800; line-height: 1.1;
+    color: var(--dark); margin-bottom: 1.2rem;
+  }
+  .hero h1 span { color: var(--primary-dark); }
+  .hero p {
+    font-size: 1.1rem; line-height: 1.7;
+    color: var(--text-muted); margin-bottom: 2.2rem;
+    max-width: 460px;
+  }
+  .hero-cta { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--primary-dark); color: var(--white);
+    padding: 0.9rem 2rem; border-radius: 100px;
+    font-size: 1rem; font-weight: 700; text-decoration: none;
+    transition: all 0.25s; box-shadow: 0 8px 24px rgba(13,148,136,0.3);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(13,148,136,0.4); background: var(--primary); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    color: var(--text); font-size: 0.95rem; font-weight: 600;
+    text-decoration: none; padding: 0.9rem 1.5rem;
+    border-radius: 100px; border: 2px solid rgba(0,0,0,0.08);
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--primary); color: var(--primary-dark); }
+  .hero-visual {
+    display: flex; justify-content: center; align-items: center;
+  }
+  .phone-mockup {
+    width: 280px; height: 560px;
+    background: var(--dark);
+    border-radius: 40px;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.25), 0 0 0 2px rgba(255,255,255,0.1);
+    position: relative; overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .phone-screen {
+    flex: 1; background: linear-gradient(160deg, #0f2027 0%, #1a3a3a 100%);
+    padding: 1.5rem 1rem; display: flex; flex-direction: column; gap: 0.75rem;
+  }
+  .phone-notch {
+    width: 80px; height: 6px; background: rgba(255,255,255,0.15);
+    border-radius: 3px; margin: 0 auto 0.5rem;
+  }
+  .phone-card {
+    background: rgba(45,212,191,0.15); border-radius: 14px;
+    padding: 0.85rem; border: 1px solid rgba(45,212,191,0.2);
+  }
+  .phone-card-title { font-size: 0.65rem; color: var(--primary); font-weight: 600; margin-bottom: 0.4rem; }
+  .phone-card-value { font-size: 1.3rem; font-weight: 700; color: var(--white); font-family: 'Manrope', sans-serif; }
+  .phone-card-sub { font-size: 0.6rem; color: rgba(255,255,255,0.5); margin-top: 0.2rem; }
+  .phone-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .phone-mini-card {
+    background: rgba(255,255,255,0.06); border-radius: 12px;
+    padding: 0.7rem; border: 1px solid rgba(255,255,255,0.08);
+  }
+  .phone-mini-icon { font-size: 1rem; margin-bottom: 0.25rem; }
+  .phone-mini-label { font-size: 0.55rem; color: rgba(255,255,255,0.5); }
+  .phone-mini-val { font-size: 0.8rem; font-weight: 700; color: var(--white); }
+  .phone-progress-bar {
+    height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px; overflow: hidden;
+  }
+  .phone-progress-fill {
+    height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+  }
+
+  /* STATS */
+  .stats {
+    background: var(--dark);
+    padding: 3rem 5%;
+  }
+  .stats-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Manrope', sans-serif;
+    font-size: 2.5rem; font-weight: 800; color: var(--primary);
+  }
+  .stat-label { font-size: 0.9rem; color: rgba(255,255,255,0.5); margin-top: 0.25rem; }
+
+  /* FEATURES */
+  .features {
+    padding: 6rem 5%;
+    background: var(--white);
+  }
+  .section-header { text-align: center; margin-bottom: 3.5rem; }
+  .section-tag {
+    display: inline-block;
+    background: rgba(45,212,191,0.1); color: var(--primary-dark);
+    padding: 0.35rem 1rem; border-radius: 100px;
+    font-size: 0.8rem; font-weight: 600; margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.5rem); font-weight: 800;
+    color: var(--dark); margin-bottom: 0.75rem;
+  }
+  .section-sub { font-size: 1rem; color: var(--text-muted); max-width: 520px; margin: 0 auto; }
+  .features-grid {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+  }
+  .feature-card {
+    background: var(--neutral); border-radius: var(--radius);
+    padding: 2rem; transition: all 0.3s;
+    border: 1px solid transparent; position: relative; overflow: hidden;
+  }
+  .feature-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .feature-card:hover { background: var(--white); box-shadow: var(--shadow-card); border-color: rgba(45,212,191,0.2); transform: translateY(-4px); }
+  .feature-card:hover::before { transform: scaleX(1); }
+  .feature-icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-bottom: 1.2rem;
+  }
+  .feature-card:nth-child(2) .feature-icon { background: linear-gradient(135deg, var(--secondary), #c0444c); }
+  .feature-card:nth-child(3) .feature-icon { background: linear-gradient(135deg, #60a5fa, #3b82f6); }
+  .feature-card:nth-child(4) .feature-icon { background: linear-gradient(135deg, #a78bfa, #7c3aed); }
+  .feature-card:nth-child(5) .feature-icon { background: linear-gradient(135deg, #fb923c, #ea580c); }
+  .feature-card:nth-child(6) .feature-icon { background: linear-gradient(135deg, #34d399, #059669); }
+  .feature-h { font-family: 'Manrope', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--dark); margin-bottom: 0.5rem; }
+  .feature-p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* BENEFITS */
+  .benefits {
+    padding: 6rem 5%;
+    background: linear-gradient(135deg, #0f2027 0%, #1a3a3a 100%);
+    position: relative; overflow: hidden;
+  }
+  .benefits::before {
+    content: ''; position: absolute;
+    top: -200px; right: -200px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(45,212,191,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .benefits .section-title { color: var(--white); }
+  .benefits .section-tag { background: rgba(45,212,191,0.15); }
+  .benefits .section-sub { color: rgba(255,255,255,0.5); }
+  .benefits-grid {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+    position: relative; z-index: 1;
+  }
+  .benefit-card {
+    background: rgba(255,255,255,0.05); border-radius: var(--radius);
+    padding: 2rem; border: 1px solid rgba(255,255,255,0.08);
+    transition: all 0.3s;
+  }
+  .benefit-card:hover { background: rgba(45,212,191,0.08); border-color: rgba(45,212,191,0.25); transform: translateY(-4px); }
+  .benefit-num {
+    font-family: 'Manrope', sans-serif;
+    font-size: 2.5rem; font-weight: 800;
+    color: rgba(45,212,191,0.2); margin-bottom: 0.5rem;
+  }
+  .benefit-h { font-family: 'Manrope', sans-serif; font-size: 1.05rem; font-weight: 700; color: var(--white); margin-bottom: 0.5rem; }
+  .benefit-p { font-size: 0.88rem; color: rgba(255,255,255,0.5); line-height: 1.6; }
+
+  /* SCREENSHOTS */
+  .screenshots {
+    padding: 6rem 5%;
+    background: var(--neutral);
+  }
+  .screenshots-inner { max-width: 1200px; margin: 0 auto; }
+  .screenshots-row {
+    display: flex; gap: 1.5rem; justify-content: center; align-items: flex-end;
+    overflow-x: auto; padding-bottom: 1rem;
+  }
+  .screenshot-ph {
+    flex-shrink: 0;
+    width: 200px; border-radius: 28px;
+    background: var(--dark); overflow: hidden;
+    box-shadow: 0 24px 48px rgba(0,0,0,0.2);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .screenshot-ph:nth-child(even) { margin-bottom: 2rem; }
+  .screenshot-inner {
+    padding: 1.2rem 0.8rem;
+    background: linear-gradient(160deg, #0f2027, #1a3a3a);
+    min-height: 380px; display: flex; flex-direction: column; gap: 0.6rem;
+  }
+  .ss-bar {
+    height: 3px; border-radius: 2px; background: rgba(45,212,191,0.4);
+  }
+  .ss-block {
+    height: 40px; border-radius: 8px; background: rgba(255,255,255,0.06);
+  }
+  .ss-block-sm {
+    height: 24px; border-radius: 6px; background: rgba(255,255,255,0.04);
+  }
+  .ss-accent {
+    height: 60px; border-radius: 10px;
+    background: linear-gradient(135deg, rgba(45,212,191,0.2), rgba(13,148,136,0.2));
+    border: 1px solid rgba(45,212,191,0.2);
+  }
+
+  /* CTA */
+  .cta-section {
+    padding: 6rem 5%;
+    background: var(--white); text-align: center;
+  }
+  .cta-box {
+    max-width: 700px; margin: 0 auto;
+    background: linear-gradient(135deg, var(--primary-dark), #0f766e);
+    border-radius: 28px; padding: 4rem 3rem;
+    position: relative; overflow: hidden;
+  }
+  .cta-box::before {
+    content: ''; position: absolute; top: -50%; right: -10%;
+    width: 300px; height: 300px;
+    background: rgba(255,255,255,0.07); border-radius: 50%;
+  }
+  .cta-box h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800;
+    color: var(--white); margin-bottom: 1rem; position: relative; z-index: 1;
+  }
+  .cta-box p { color: rgba(255,255,255,0.7); margin-bottom: 2rem; font-size: 1rem; position: relative; z-index: 1; }
+  .btn-white {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--white); color: var(--primary-dark);
+    padding: 0.9rem 2rem; border-radius: 100px;
+    font-size: 1rem; font-weight: 700; text-decoration: none;
+    transition: all 0.2s; position: relative; z-index: 1;
+  }
+  .btn-white:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0,0,0,0.15); }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark); padding: 3rem 5% 2rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .footer-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1.5rem;
+  }
+  .footer-logo {
+    font-family: 'Manrope', sans-serif; font-weight: 800;
+    font-size: 1.2rem; color: var(--white);
+  }
+  .footer-logo span { color: var(--primary); }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a { font-size: 0.88rem; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--primary); }
+  .footer-copy { color: rgba(255,255,255,0.25); font-size: 0.8rem; width: 100%; text-align: center; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.06); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; text-align: center; }
+    .hero-badge { margin-left: auto; margin-right: auto; }
+    .hero p { margin-left: auto; margin-right: auto; }
+    .hero-cta { justify-content: center; }
+    .hero-visual { display: none; }
+    .features-grid { grid-template-columns: 1fr 1fr; }
+    .benefits-grid { grid-template-columns: 1fr 1fr; }
+    .stats-inner { grid-template-columns: 1fr; gap: 1.5rem; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 600px) {
+    .features-grid { grid-template-columns: 1fr; }
+    .benefits-grid { grid-template-columns: 1fr; }
+    .footer-inner { flex-direction: column; text-align: center; }
+    .footer-links { flex-wrap: wrap; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-dot"></div>
+    BioHealth
+  </a>
+  <div class="nav-links">
+    <a href="#features">Funciones</a>
+    <a href="#benefits">Beneficios</a>
+    <a href="support.html">Soporte</a>
+    <a href="privacy.html">Privacidad</a>
+    <a href="#descargar" class="btn-nav">Descargar</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">App de nutrición inteligente</div>
+      <h1>Tu nutrición,<br/><span>simplificada</span></h1>
+      <p>Conecta con tu nutricionista, sigue tu plan alimenticio y alcanza tus metas de salud con el apoyo de inteligencia artificial.</p>
+      <div class="hero-cta">
+        <a href="#descargar" class="btn-primary" id="descargar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2a10 10 0 0 1 0 20"/><path d="M12 2a10 10 0 0 0 0 20"/><line x1="12" y1="8" x2="12" y2="16"/><polyline points="8 12 12 16 16 12"/></svg>
+          Descargar app
+        </a>
+        <a href="#features" class="btn-secondary">Ver funciones →</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="phone-mockup">
+        <div class="phone-screen">
+          <div class="phone-notch"></div>
+          <div class="phone-card">
+            <div class="phone-card-title">📊 PLAN HOY</div>
+            <div class="phone-card-value">1,840 kcal</div>
+            <div class="phone-card-sub">Objetivo diario asignado</div>
+            <div class="phone-progress-bar" style="margin-top:0.6rem">
+              <div class="phone-progress-fill" style="width:68%"></div>
+            </div>
+          </div>
+          <div class="phone-grid">
+            <div class="phone-mini-card">
+              <div class="phone-mini-icon">🥩</div>
+              <div class="phone-mini-val">142g</div>
+              <div class="phone-mini-label">Proteínas</div>
+            </div>
+            <div class="phone-mini-card">
+              <div class="phone-mini-icon">🌾</div>
+              <div class="phone-mini-val">210g</div>
+              <div class="phone-mini-label">Carbos</div>
+            </div>
+            <div class="phone-mini-card">
+              <div class="phone-mini-icon">🏃</div>
+              <div class="phone-mini-val">45 min</div>
+              <div class="phone-mini-label">Ejercicio</div>
+            </div>
+            <div class="phone-mini-card">
+              <div class="phone-mini-icon">⚖️</div>
+              <div class="phone-mini-val">72.4 kg</div>
+              <div class="phone-mini-label">Peso hoy</div>
+            </div>
+          </div>
+          <div class="phone-card" style="background:rgba(232,116,124,0.12);border-color:rgba(232,116,124,0.2)">
+            <div class="phone-card-title" style="color:#E8747C">🤖 ASISTENTE IA</div>
+            <div style="font-size:0.6rem;color:rgba(255,255,255,0.6);line-height:1.4">"¿Puedo reemplazar el arroz por quinoa hoy?"</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stats-inner">
+    <div>
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Planes personalizados por tu nutricionista</div>
+    </div>
+    <div>
+      <div class="stat-num">IA</div>
+      <div class="stat-label">Asistente inteligente para tus consultas</div>
+    </div>
+    <div>
+      <div class="stat-num">7/7</div>
+      <div class="stat-label">Plan semanal estructurado día a día</div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="section-header">
+    <div class="section-tag">Funcionalidades</div>
+    <h2 class="section-title">Todo lo que necesitas en un solo lugar</h2>
+    <p class="section-sub">Diseñado para simplificar tu relación con la nutrición y el bienestar.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🥗</div>
+      <div class="feature-h">Plan nutricional personalizado</div>
+      <p class="feature-p">Accede al plan alimenticio semanal que tu nutricionista diseñó específicamente para ti, con cada comida detallada.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📝</div>
+      <div class="feature-h">Registro de comidas</div>
+      <p class="feature-p">Registra lo que comes a diario, sube fotos de tus comidas y lleva un historial completo de tu alimentación.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📈</div>
+      <div class="feature-h">Seguimiento de progreso</div>
+      <p class="feature-p">Registra tu peso, medidas corporales y visualiza tu evolución con gráficas claras a lo largo del tiempo.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🏃</div>
+      <div class="feature-h">Registro de ejercicio</div>
+      <p class="feature-p">Documenta tus rutinas de ejercicio, duración, series y repeticiones dentro del plan prescrito por tu profesional.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🤖</div>
+      <div class="feature-h">Asistente de IA</div>
+      <p class="feature-p">Consulta al asistente inteligente tus dudas nutricionales. Respuestas rápidas, siempre con el apoyo de tu plan.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📄</div>
+      <div class="feature-h">Documentos del nutricionista</div>
+      <p class="feature-p">Accede a documentos, guías y materiales que tu nutricionista comparte directamente en la app.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits" id="benefits">
+  <div class="section-header">
+    <div class="section-tag">Beneficios</div>
+    <h2 class="section-title">Por qué elegir BioHealth</h2>
+    <p class="section-sub">Una app pensada para quienes toman su salud en serio, con el respaldo de profesionales reales.</p>
+  </div>
+  <div class="benefits-grid">
+    <div class="benefit-card">
+      <div class="benefit-num">01</div>
+      <div class="benefit-h">Mejor control de hábitos</div>
+      <p class="benefit-p">El registro diario te da conciencia real de tus hábitos alimenticios y te ayuda a construir rutinas saludables sostenibles.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-num">02</div>
+      <div class="benefit-h">Seguimiento real y objetivo</div>
+      <p class="benefit-p">Datos concretos sobre tu evolución. Sin suposiciones: números reales que reflejan tu progreso semana a semana.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-num">03</div>
+      <div class="benefit-h">Comunicación con tu profesional</div>
+      <p class="benefit-p">Tu nutricionista tiene visibilidad total de tu avance, facilitando ajustes precisos en tu plan cuando los necesites.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SCREENSHOTS -->
+<section class="screenshots">
+  <div class="screenshots-inner">
+    <div class="section-header">
+      <div class="section-tag">La app</div>
+      <h2 class="section-title">Diseñada para tu día a día</h2>
+      <p class="section-sub">Interfaz clara, rápida e intuitiva para que el seguimiento nunca sea una carga.</p>
+    </div>
+    <div class="screenshots-row">
+      <div class="screenshot-ph">
+        <div class="screenshot-inner">
+          <div class="ss-bar" style="width:40%"></div>
+          <div class="ss-accent"></div>
+          <div class="ss-block"></div>
+          <div class="ss-block-sm" style="width:70%"></div>
+          <div class="ss-block-sm" style="width:50%"></div>
+          <div class="ss-block"></div>
+          <div class="ss-block-sm"></div>
+        </div>
+      </div>
+      <div class="screenshot-ph">
+        <div class="screenshot-inner">
+          <div class="ss-bar" style="width:60%;background:rgba(232,116,124,0.5)"></div>
+          <div class="ss-block"></div>
+          <div class="ss-accent" style="background:linear-gradient(135deg,rgba(232,116,124,0.2),rgba(192,68,76,0.2));border-color:rgba(232,116,124,0.2)"></div>
+          <div class="ss-block-sm"></div>
+          <div class="ss-block"></div>
+          <div class="ss-block-sm" style="width:80%"></div>
+          <div class="ss-block-sm" style="width:60%"></div>
+        </div>
+      </div>
+      <div class="screenshot-ph">
+        <div class="screenshot-inner">
+          <div class="ss-bar" style="width:30%;background:rgba(96,165,250,0.5)"></div>
+          <div class="ss-block-sm"></div>
+          <div class="ss-block"></div>
+          <div class="ss-accent" style="height:80px;background:linear-gradient(135deg,rgba(96,165,250,0.15),rgba(59,130,246,0.15));border-color:rgba(96,165,250,0.2)"></div>
+          <div class="ss-block-sm" style="width:90%"></div>
+          <div class="ss-block-sm" style="width:70%"></div>
+          <div class="ss-block-sm" style="width:55%"></div>
+        </div>
+      </div>
+      <div class="screenshot-ph">
+        <div class="screenshot-inner">
+          <div class="ss-bar" style="width:50%"></div>
+          <div class="ss-block"></div>
+          <div class="ss-block-sm" style="width:60%"></div>
+          <div class="ss-block"></div>
+          <div class="ss-accent"></div>
+          <div class="ss-block-sm"></div>
+          <div class="ss-block-sm" style="width:40%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-box">
+    <h2>Empieza hoy tu camino hacia una mejor nutrición</h2>
+    <p>Disponible próximamente en App Store. Tu nutricionista ya te está esperando.</p>
+    <a href="#" class="btn-white">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+      Descargar en App Store
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Bio<span>Health</span></div>
+    <div class="footer-links">
+      <a href="privacy.html">Política de Privacidad</a>
+      <a href="support.html">Soporte</a>
+      <a href="mailto:soporte@biohealth.app">Contacto</a>
+    </div>
+  </div>
+  <div class="footer-inner">
+    <p class="footer-copy">© 2026 BioHealth. Todos los derechos reservados. Esta aplicación no sustituye asesoramiento médico profesional.</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Política de Privacidad — BioHealth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --primary: #2DD4BF;
+    --primary-dark: #0D9488;
+    --secondary: #E8747C;
+    --dark: #0F2027;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --neutral: #F1F5F9;
+    --white: #ffffff;
+    --border: #e2e8f0;
+    --radius: 16px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--text); background: var(--white);
+    line-height: 1.7;
+  }
+
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 5%;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Manrope', sans-serif; font-weight: 800;
+    font-size: 1.2rem; color: var(--dark); text-decoration: none;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .nav-logo-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); }
+  .nav-back {
+    font-size: 0.88rem; color: var(--text-muted); text-decoration: none;
+    display: flex; align-items: center; gap: 0.4rem; transition: color 0.2s;
+  }
+  .nav-back:hover { color: var(--primary-dark); }
+
+  /* HERO */
+  .page-hero {
+    background: linear-gradient(135deg, #0f2027, #1a3a3a);
+    padding: 5rem 5% 4rem;
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .page-hero::before {
+    content: ''; position: absolute; top: -100px; right: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(45,212,191,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .page-hero-tag {
+    display: inline-block;
+    background: rgba(45,212,191,0.15); color: var(--primary);
+    padding: 0.35rem 1rem; border-radius: 100px;
+    font-size: 0.78rem; font-weight: 600; margin-bottom: 1.2rem;
+    border: 1px solid rgba(45,212,191,0.25);
+    position: relative; z-index: 1;
+  }
+  .page-hero h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800;
+    color: var(--white); margin-bottom: 0.75rem;
+    position: relative; z-index: 1;
+  }
+  .page-hero p { color: rgba(255,255,255,0.55); font-size: 0.95rem; position: relative; z-index: 1; }
+
+  /* LAYOUT */
+  .content-wrap {
+    max-width: 820px; margin: 0 auto;
+    padding: 3rem 5% 5rem;
+  }
+
+  /* TOC */
+  .toc {
+    background: var(--neutral); border-radius: var(--radius);
+    padding: 1.5rem 2rem; margin-bottom: 3rem;
+    border: 1px solid var(--border);
+  }
+  .toc-title {
+    font-family: 'Manrope', sans-serif; font-size: 0.85rem;
+    font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--text-muted); margin-bottom: 0.75rem;
+  }
+  .toc ol { padding-left: 1.2rem; }
+  .toc li { margin-bottom: 0.35rem; }
+  .toc a {
+    font-size: 0.88rem; color: var(--primary-dark); text-decoration: none; font-weight: 500;
+  }
+  .toc a:hover { text-decoration: underline; }
+
+  /* SECTION */
+  .policy-section { margin-bottom: 3rem; scroll-margin-top: 80px; }
+  .policy-section h2 {
+    font-family: 'Manrope', sans-serif; font-size: 1.3rem; font-weight: 700;
+    color: var(--dark); margin-bottom: 1rem;
+    padding-bottom: 0.75rem; border-bottom: 2px solid var(--primary);
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .section-num {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--primary-dark); color: var(--white);
+    font-size: 0.75rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .policy-section p { margin-bottom: 0.9rem; color: var(--text); font-size: 0.95rem; }
+  .policy-section ul { padding-left: 1.4rem; margin-bottom: 0.9rem; }
+  .policy-section li { margin-bottom: 0.4rem; font-size: 0.95rem; color: var(--text); }
+  .policy-section strong { color: var(--dark); font-weight: 600; }
+
+  /* CALLOUT */
+  .callout {
+    padding: 1.2rem 1.5rem; border-radius: var(--radius);
+    margin: 1rem 0; border-left: 4px solid;
+  }
+  .callout-info { background: rgba(45,212,191,0.08); border-color: var(--primary); }
+  .callout-warn { background: rgba(232,116,124,0.08); border-color: var(--secondary); }
+  .callout-title { font-weight: 700; font-size: 0.88rem; margin-bottom: 0.35rem; }
+  .callout-info .callout-title { color: var(--primary-dark); }
+  .callout-warn .callout-title { color: #c0444c; }
+  .callout p { margin: 0; font-size: 0.9rem; }
+
+  /* META */
+  .meta-box {
+    display: flex; gap: 1.5rem; flex-wrap: wrap;
+    background: var(--neutral); border-radius: var(--radius);
+    padding: 1.2rem 1.5rem; margin-bottom: 2rem;
+    font-size: 0.85rem; color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+  .meta-item strong { color: var(--dark); display: block; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.2rem; }
+
+  /* CONTACT */
+  .contact-card {
+    background: linear-gradient(135deg, var(--primary-dark), #0f766e);
+    border-radius: var(--radius); padding: 2rem;
+    color: var(--white); text-align: center;
+  }
+  .contact-card h3 { font-family: 'Manrope', sans-serif; font-size: 1.2rem; margin-bottom: 0.5rem; }
+  .contact-card p { color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-bottom: 1rem; }
+  .contact-card a {
+    display: inline-block;
+    background: var(--white); color: var(--primary-dark);
+    padding: 0.65rem 1.5rem; border-radius: 100px;
+    font-weight: 700; font-size: 0.9rem; text-decoration: none;
+    transition: all 0.2s;
+  }
+  .contact-card a:hover { transform: translateY(-2px); }
+
+  footer {
+    background: var(--dark); padding: 2rem 5%;
+    text-align: center;
+  }
+  footer p { color: rgba(255,255,255,0.3); font-size: 0.82rem; }
+  footer a { color: var(--primary); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-dot"></div>
+    BioHealth
+  </a>
+  <a href="index.html" class="nav-back">← Volver al inicio</a>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-tag">Legal</div>
+  <h1>Política de Privacidad</h1>
+  <p>Última actualización: 27 de abril de 2026</p>
+</div>
+
+<div class="content-wrap">
+
+  <div class="meta-box">
+    <div class="meta-item"><strong>Aplicación</strong>BioHealth — Salud Integral</div>
+    <div class="meta-item"><strong>Vigencia</strong>27 de abril de 2026</div>
+    <div class="meta-item"><strong>Contacto</strong>soporte@biohealth.app</div>
+  </div>
+
+  <div class="callout callout-warn">
+    <div class="callout-title">⚕️ Aviso importante</div>
+    <p>Esta aplicación no sustituye el asesoramiento médico profesional. El contenido de BioHealth es de carácter informativo y de seguimiento nutricional, y siempre debe complementarse con la atención de un profesional de la salud calificado.</p>
+  </div>
+
+  <div class="toc">
+    <div class="toc-title">Contenido</div>
+    <ol>
+      <li><a href="#s1">Introducción</a></li>
+      <li><a href="#s2">Información que recopilamos</a></li>
+      <li><a href="#s3">Uso de la información</a></li>
+      <li><a href="#s4">Uso de inteligencia artificial</a></li>
+      <li><a href="#s5">Compartición de datos</a></li>
+      <li><a href="#s6">Almacenamiento y seguridad</a></li>
+      <li><a href="#s7">Derechos del usuario</a></li>
+      <li><a href="#s8">Eliminación de cuenta</a></li>
+      <li><a href="#s9">Cookies y tecnologías similares</a></li>
+      <li><a href="#s10">Cambios en esta política</a></li>
+      <li><a href="#s11">Contacto</a></li>
+    </ol>
+  </div>
+
+  <!-- S1 -->
+  <div class="policy-section" id="s1">
+    <h2><span class="section-num">1</span>Introducción</h2>
+    <p>BioHealth ("nosotros", "nuestra aplicación" o "el servicio") es una plataforma de seguimiento nutricional que conecta a pacientes con sus nutricionistas. Nos comprometemos a proteger la privacidad y seguridad de la información personal de nuestros usuarios.</p>
+    <p>Esta Política de Privacidad describe qué información recopilamos, cómo la usamos, cómo la protegemos y cuáles son sus derechos como usuario. Al utilizar BioHealth, usted acepta las prácticas descritas en este documento.</p>
+    <p>Esta política cumple con los requisitos de la App Store de Apple (App Store Review Guidelines), las directrices del Reglamento General de Protección de Datos (GDPR) y la Ley Orgánica de Protección de Datos Personales de Ecuador (LOPDP).</p>
+  </div>
+
+  <!-- S2 -->
+  <div class="policy-section" id="s2">
+    <h2><span class="section-num">2</span>Información que recopilamos</h2>
+    <p>Recopilamos distintas categorías de información para brindarle el servicio de BioHealth:</p>
+
+    <p><strong>2.1 Datos personales de identificación</strong></p>
+    <ul>
+      <li>Nombre completo y apellidos</li>
+      <li>Número de cédula o documento de identidad</li>
+      <li>Nombre de usuario (username)</li>
+      <li>Dirección de correo electrónico</li>
+      <li>Número de teléfono celular</li>
+      <li>Fecha de nacimiento y sexo</li>
+      <li>Fotografía de perfil (opcional)</li>
+    </ul>
+
+    <p><strong>2.2 Datos de salud y nutrición</strong></p>
+    <ul>
+      <li>Peso corporal, altura e índice de masa corporal (IMC)</li>
+      <li>Medidas corporales (cintura, cadera, brazos, etc.)</li>
+      <li>Porcentaje de grasa corporal y masa muscular</li>
+      <li>Plan alimenticio asignado por el nutricionista</li>
+      <li>Registros de comidas y alimentos consumidos</li>
+      <li>Hábitos alimenticios y preferencias nutricionales</li>
+      <li>Datos de ejercicio y actividad física</li>
+      <li>Objetivos y metas de salud</li>
+    </ul>
+
+    <p><strong>2.3 Contenido generado por el usuario</strong></p>
+    <ul>
+      <li>Fotografías de comidas subidas por el usuario</li>
+      <li>Notas y observaciones personales</li>
+      <li>Historial de conversaciones con el asistente de IA</li>
+      <li>Documentos compartidos dentro de la plataforma</li>
+    </ul>
+
+    <p><strong>2.4 Datos de uso técnico</strong></p>
+    <ul>
+      <li>Información del dispositivo (modelo, sistema operativo, versión)</li>
+      <li>Dirección IP y ubicación aproximada</li>
+      <li>Logs de actividad en la aplicación</li>
+      <li>Fecha y hora de acceso al servicio</li>
+      <li>Errores y reportes de diagnóstico</li>
+    </ul>
+
+    <div class="callout callout-info">
+      <div class="callout-title">ℹ️ Datos de salud sensibles</div>
+      <p>Los datos relacionados con su salud son considerados información sensible y reciben un nivel de protección especial. Solo son accesibles por usted y su nutricionista asignado.</p>
+    </div>
+  </div>
+
+  <!-- S3 -->
+  <div class="policy-section" id="s3">
+    <h2><span class="section-num">3</span>Uso de la información</h2>
+    <p>Utilizamos la información recopilada exclusivamente para los siguientes propósitos:</p>
+    <ul>
+      <li><strong>Prestación del servicio:</strong> Crear y gestionar su cuenta, mostrar su plan nutricional y registrar su progreso.</li>
+      <li><strong>Seguimiento nutricional:</strong> Calcular macronutrientes, calorías y estadísticas de progreso personal.</li>
+      <li><strong>Comunicación profesional:</strong> Permitir a su nutricionista visualizar su avance y ajustar su plan alimenticio.</li>
+      <li><strong>Asistente de IA:</strong> Proporcionar respuestas contextualizadas a sus consultas nutricionales.</li>
+      <li><strong>Mejora del servicio:</strong> Analizar el uso de la aplicación de forma agregada y anónima para mejorar funcionalidades.</li>
+      <li><strong>Seguridad:</strong> Detectar y prevenir accesos no autorizados o actividades fraudulentas.</li>
+      <li><strong>Cumplimiento legal:</strong> Responder a obligaciones legales aplicables.</li>
+    </ul>
+    <p>No utilizamos su información para publicidad de terceros ni la vendemos a ninguna entidad externa.</p>
+  </div>
+
+  <!-- S4 -->
+  <div class="policy-section" id="s4">
+    <h2><span class="section-num">4</span>Uso de inteligencia artificial (OpenAI)</h2>
+    <p>BioHealth integra un asistente de inteligencia artificial impulsado por la API de OpenAI para responder consultas nutricionales de los usuarios.</p>
+
+    <p><strong>¿Qué datos se envían al asistente?</strong></p>
+    <ul>
+      <li>El texto de sus preguntas o consultas al asistente</li>
+      <li>Contexto limitado de su plan nutricional (cuando sea relevante para la respuesta)</li>
+    </ul>
+
+    <p><strong>¿Cómo se procesan estos datos?</strong></p>
+    <ul>
+      <li>Las consultas son procesadas por los servidores de OpenAI bajo su propia política de privacidad</li>
+      <li>OpenAI puede procesar los datos en servidores ubicados fuera de Ecuador o de su país de residencia</li>
+      <li>No enviamos datos de identificación personal (nombre, cédula) a los servicios de IA</li>
+      <li>Las conversaciones con el asistente se almacenan en nuestros servidores para mostrarle su historial</li>
+    </ul>
+
+    <div class="callout callout-warn">
+      <div class="callout-title">⚠️ Importante sobre el asistente de IA</div>
+      <p>El asistente de inteligencia artificial de BioHealth es una herramienta de orientación general. Sus respuestas <strong>no constituyen diagnóstico médico</strong>, tratamiento clínico ni reemplazo de la consulta con su nutricionista o médico. Consulte siempre a un profesional de la salud para decisiones médicas.</p>
+    </div>
+
+    <p>Puede consultar la política de privacidad de OpenAI en: <strong>openai.com/privacy</strong></p>
+  </div>
+
+  <!-- S5 -->
+  <div class="policy-section" id="s5">
+    <h2><span class="section-num">5</span>Compartición de datos</h2>
+    <p>BioHealth comparte su información únicamente en los siguientes casos:</p>
+
+    <p><strong>5.1 Su nutricionista</strong></p>
+    <p>El profesional de nutrición que gestiona su plan tiene acceso a sus datos de salud, registros de comidas, ejercicios y progreso. Este acceso es necesario para brindarle el servicio y está sujeto a acuerdos de confidencialidad profesional.</p>
+
+    <p><strong>5.2 Proveedores de servicios tecnológicos</strong></p>
+    <ul>
+      <li><strong>OpenAI:</strong> Procesamiento del asistente de IA (consultas de texto)</li>
+      <li><strong>Proveedor de almacenamiento en la nube:</strong> Almacenamiento seguro de imágenes y documentos</li>
+      <li><strong>Proveedor de infraestructura:</strong> Servidores y base de datos del servicio</li>
+    </ul>
+    <p>Todos los proveedores están sujetos a acuerdos de procesamiento de datos y no pueden usar su información para fines propios.</p>
+
+    <p><strong>5.3 Obligaciones legales</strong></p>
+    <p>Podemos divulgar información cuando sea requerido por ley, orden judicial o autoridad competente.</p>
+
+    <p>No vendemos, alquilamos ni comercializamos su información personal bajo ninguna circunstancia.</p>
+  </div>
+
+  <!-- S6 -->
+  <div class="policy-section" id="s6">
+    <h2><span class="section-num">6</span>Almacenamiento y seguridad</h2>
+    <p>Implementamos medidas técnicas y organizativas para proteger su información:</p>
+    <ul>
+      <li>Cifrado de datos en tránsito mediante HTTPS/TLS</li>
+      <li>Contraseñas almacenadas con hash criptográfico (bcrypt)</li>
+      <li>Acceso restringido a datos por roles y autenticación</li>
+      <li>Backups regulares en entornos seguros</li>
+      <li>Tokens de sesión con expiración automática</li>
+      <li>Monitoreo de accesos no autorizados</li>
+    </ul>
+    <p>Sus datos se almacenan en servidores ubicados en DigitalOcean. A pesar de nuestras medidas de seguridad, ningún sistema es 100% infalible. En caso de brecha de seguridad que afecte sus datos personales, le notificaremos de acuerdo con la normativa aplicable.</p>
+    <p>Conservamos sus datos mientras su cuenta esté activa. Tras la eliminación de la cuenta, los datos son eliminados de forma permanente dentro de los 30 días siguientes, salvo obligación legal de retención.</p>
+  </div>
+
+  <!-- S7 -->
+  <div class="policy-section" id="s7">
+    <h2><span class="section-num">7</span>Derechos del usuario</h2>
+    <p>Como usuario de BioHealth, usted tiene los siguientes derechos sobre sus datos personales:</p>
+    <ul>
+      <li><strong>Acceso:</strong> Solicitar una copia de los datos personales que tenemos sobre usted.</li>
+      <li><strong>Rectificación:</strong> Corregir datos inexactos o incompletos directamente desde la aplicación o mediante solicitud.</li>
+      <li><strong>Eliminación:</strong> Solicitar la eliminación permanente de su cuenta y todos los datos asociados.</li>
+      <li><strong>Portabilidad:</strong> Solicitar sus datos en formato estructurado y legible.</li>
+      <li><strong>Oposición:</strong> Oponerse al procesamiento de sus datos en determinadas circunstancias.</li>
+      <li><strong>Restricción:</strong> Solicitar la limitación del procesamiento de sus datos.</li>
+      <li><strong>Revocación:</strong> Retirar su consentimiento en cualquier momento.</li>
+    </ul>
+    <p>Para ejercer cualquiera de estos derechos, contáctenos en <strong>soporte@biohealth.app</strong>. Responderemos en un plazo máximo de 30 días hábiles.</p>
+  </div>
+
+  <!-- S8 -->
+  <div class="policy-section" id="s8">
+    <h2><span class="section-num">8</span>Eliminación de cuenta</h2>
+    <p>Usted puede solicitar la eliminación de su cuenta y todos sus datos personales en cualquier momento mediante alguna de las siguientes vías:</p>
+    <ul>
+      <li><strong>Desde la app:</strong> Ajustes → Mi cuenta → Eliminar cuenta</li>
+      <li><strong>Por correo electrónico:</strong> Enviando una solicitud a <strong>soporte@biohealth.app</strong> con el asunto "Solicitud de eliminación de cuenta" desde el correo registrado.</li>
+    </ul>
+    <p>Al eliminar su cuenta:</p>
+    <ul>
+      <li>Sus datos personales serán eliminados permanentemente dentro de los 30 días siguientes</li>
+      <li>Los registros de comidas, ejercicios, progreso e imágenes serán eliminados</li>
+      <li>Su nutricionista dejará de tener acceso a su información</li>
+      <li>El historial de conversaciones con el asistente de IA será eliminado de nuestros servidores</li>
+      <li>Algunos datos pueden conservarse el tiempo mínimo necesario para cumplir obligaciones legales</li>
+    </ul>
+
+    <div class="callout callout-info">
+      <div class="callout-title">ℹ️ Proceso irreversible</div>
+      <p>La eliminación de cuenta es permanente e irreversible. Una vez completado el proceso, no será posible recuperar ningún dato asociado a la cuenta eliminada.</p>
+    </div>
+  </div>
+
+  <!-- S9 -->
+  <div class="policy-section" id="s9">
+    <h2><span class="section-num">9</span>Cookies y tecnologías similares</h2>
+    <p>La aplicación móvil BioHealth no utiliza cookies de seguimiento publicitario. En el contexto de la aplicación, utilizamos:</p>
+    <ul>
+      <li><strong>Tokens de sesión:</strong> Almacenados de forma segura en el dispositivo para mantener su sesión activa.</li>
+      <li><strong>Almacenamiento local:</strong> Datos de configuración de la app (preferencias de tema, idioma).</li>
+      <li><strong>Caché de imágenes:</strong> Para mejorar el rendimiento de carga.</li>
+    </ul>
+    <p>Si accede a nuestra página web, podemos utilizar cookies técnicas esenciales para el funcionamiento del sitio. No utilizamos cookies de análisis de terceros ni publicidad basada en comportamiento.</p>
+  </div>
+
+  <!-- S10 -->
+  <div class="policy-section" id="s10">
+    <h2><span class="section-num">10</span>Cambios en esta política</h2>
+    <p>Podemos actualizar esta Política de Privacidad periódicamente para reflejar cambios en el servicio, la legislación aplicable o nuestras prácticas internas.</p>
+    <p>En caso de cambios significativos, le notificaremos mediante:</p>
+    <ul>
+      <li>Notificación dentro de la aplicación</li>
+      <li>Correo electrónico al email registrado</li>
+      <li>Actualización de la fecha de vigencia en esta página</li>
+    </ul>
+    <p>El uso continuado de la aplicación tras la notificación implica la aceptación de la política actualizada. Si no está de acuerdo con los cambios, puede eliminar su cuenta antes de que entren en vigencia.</p>
+  </div>
+
+  <!-- S11 -->
+  <div class="policy-section" id="s11">
+    <h2><span class="section-num">11</span>Contacto</h2>
+    <p>Si tiene preguntas, inquietudes o solicitudes relacionadas con esta Política de Privacidad o el tratamiento de sus datos personales, puede contactarnos:</p>
+    <div class="contact-card">
+      <h3>¿Tienes preguntas sobre tu privacidad?</h3>
+      <p>Nuestro equipo responde en un máximo de 48 horas hábiles.</p>
+      <a href="mailto:soporte@biohealth.app">soporte@biohealth.app</a>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2026 BioHealth. Todos los derechos reservados. |
+    <a href="index.html">Inicio</a> ·
+    <a href="support.html">Soporte</a> ·
+    <a href="privacy.html">Privacidad</a>
+  </p>
+  <p style="margin-top:0.5rem">Esta aplicación no sustituye asesoramiento médico profesional.</p>
+</footer>
+
+</body>
+</html>

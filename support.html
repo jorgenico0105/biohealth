@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Soporte — BioHealth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --primary: #2DD4BF;
+    --primary-dark: #0D9488;
+    --secondary: #E8747C;
+    --dark: #0F2027;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --neutral: #F1F5F9;
+    --white: #ffffff;
+    --border: #e2e8f0;
+    --radius: 16px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--text); background: var(--white); line-height: 1.7;
+  }
+
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 5%;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Manrope', sans-serif; font-weight: 800;
+    font-size: 1.2rem; color: var(--dark); text-decoration: none;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .nav-logo-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); }
+  .nav-back {
+    font-size: 0.88rem; color: var(--text-muted); text-decoration: none;
+    display: flex; align-items: center; gap: 0.4rem; transition: color 0.2s;
+  }
+  .nav-back:hover { color: var(--primary-dark); }
+
+  /* HERO */
+  .page-hero {
+    background: linear-gradient(135deg, #0f2027, #1a3a3a);
+    padding: 5rem 5% 4rem; text-align: center; position: relative; overflow: hidden;
+  }
+  .page-hero::before {
+    content: ''; position: absolute; top: -100px; left: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(45,212,191,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .page-hero::after {
+    content: ''; position: absolute; bottom: -80px; right: -80px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(232,116,124,0.1) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .page-hero-tag {
+    display: inline-block;
+    background: rgba(45,212,191,0.15); color: var(--primary);
+    padding: 0.35rem 1rem; border-radius: 100px;
+    font-size: 0.78rem; font-weight: 600; margin-bottom: 1.2rem;
+    border: 1px solid rgba(45,212,191,0.25); position: relative; z-index: 1;
+  }
+  .page-hero h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800;
+    color: var(--white); margin-bottom: 0.75rem; position: relative; z-index: 1;
+  }
+  .page-hero p { color: rgba(255,255,255,0.55); font-size: 0.95rem; position: relative; z-index: 1; }
+
+  /* SEARCH */
+  .search-wrap {
+    max-width: 600px; margin: -1.5rem auto 0;
+    padding: 0 5%; position: relative; z-index: 10;
+  }
+  .search-box {
+    display: flex; align-items: center; gap: 0.75rem;
+    background: var(--white); border-radius: 100px;
+    padding: 0.85rem 1.5rem;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12), 0 0 0 1px rgba(0,0,0,0.05);
+  }
+  .search-icon { color: var(--text-muted); flex-shrink: 0; }
+  .search-box input {
+    border: none; outline: none; font-size: 0.95rem;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--text); width: 100%; background: transparent;
+  }
+  .search-box input::placeholder { color: var(--text-muted); }
+
+  /* LAYOUT */
+  .content-wrap {
+    max-width: 900px; margin: 0 auto;
+    padding: 4rem 5% 5rem;
+  }
+
+  /* STATUS */
+  .status-bar {
+    display: flex; align-items: center; justify-content: center; gap: 2rem;
+    background: var(--neutral); border-radius: var(--radius);
+    padding: 1.2rem 2rem; margin-bottom: 3rem;
+    border: 1px solid var(--border); flex-wrap: wrap;
+  }
+  .status-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.88rem; }
+  .status-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #22c55e; animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.3); }
+  }
+  .status-label { color: var(--text-muted); }
+  .status-val { font-weight: 600; color: var(--dark); }
+
+  /* QUICK ACTIONS */
+  .section-title {
+    font-family: 'Manrope', sans-serif; font-size: 1.4rem; font-weight: 700;
+    color: var(--dark); margin-bottom: 1.2rem;
+  }
+  .quick-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+    margin-bottom: 3rem;
+  }
+  .quick-card {
+    background: var(--neutral); border-radius: var(--radius);
+    padding: 1.5rem; text-align: center;
+    border: 1px solid transparent; transition: all 0.25s; text-decoration: none;
+  }
+  .quick-card:hover {
+    background: var(--white); border-color: rgba(45,212,191,0.3);
+    box-shadow: 0 4px 20px rgba(13,148,136,0.1); transform: translateY(-3px);
+  }
+  .quick-icon { font-size: 1.8rem; margin-bottom: 0.6rem; }
+  .quick-h { font-weight: 700; font-size: 0.92rem; color: var(--dark); margin-bottom: 0.25rem; }
+  .quick-p { font-size: 0.8rem; color: var(--text-muted); }
+
+  /* FAQ */
+  .faq-section { margin-bottom: 3rem; }
+  .faq-category {
+    display: flex; align-items: center; gap: 0.6rem;
+    font-family: 'Manrope', sans-serif; font-size: 0.78rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--primary-dark); margin-bottom: 0.75rem; margin-top: 2rem;
+  }
+  .faq-category-line {
+    flex: 1; height: 1px; background: rgba(13,148,136,0.2);
+  }
+  .faq-item {
+    border: 1px solid var(--border); border-radius: var(--radius);
+    margin-bottom: 0.5rem; overflow: hidden; transition: all 0.2s;
+  }
+  .faq-item:hover { border-color: rgba(45,212,191,0.3); }
+  .faq-question {
+    width: 100%; padding: 1.1rem 1.5rem;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    background: var(--white); border: none; cursor: pointer;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.95rem; font-weight: 600; color: var(--dark);
+    text-align: left; transition: background 0.2s;
+  }
+  .faq-question:hover { background: var(--neutral); }
+  .faq-chevron {
+    width: 20px; height: 20px; border-radius: 50%;
+    background: var(--neutral); display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; transition: transform 0.3s, background 0.2s;
+    font-size: 0.65rem; color: var(--text-muted);
+  }
+  .faq-item.open .faq-chevron {
+    transform: rotate(180deg); background: var(--primary);
+    color: var(--white);
+  }
+  .faq-answer {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.35s ease;
+    padding: 0 1.5rem;
+    font-size: 0.92rem; color: var(--text-muted); line-height: 1.7;
+    border-top: 0px solid var(--border);
+  }
+  .faq-item.open .faq-answer {
+    max-height: 400px; padding: 1rem 1.5rem 1.25rem;
+    border-top: 1px solid var(--border);
+  }
+  .faq-answer ul { padding-left: 1.2rem; margin-top: 0.5rem; }
+  .faq-answer li { margin-bottom: 0.35rem; }
+  .faq-answer a { color: var(--primary-dark); }
+  .faq-answer strong { color: var(--dark); }
+
+  /* CONTACT */
+  .contact-section { margin-top: 3rem; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .contact-card {
+    border-radius: var(--radius); padding: 2rem;
+    border: 1px solid var(--border); transition: all 0.25s;
+  }
+  .contact-card:hover { border-color: rgba(45,212,191,0.3); box-shadow: 0 4px 20px rgba(13,148,136,0.08); }
+  .contact-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+  .contact-h {
+    font-family: 'Manrope', sans-serif; font-weight: 700;
+    font-size: 1rem; color: var(--dark); margin-bottom: 0.4rem;
+  }
+  .contact-p { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1rem; line-height: 1.5; }
+  .contact-link {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    background: var(--primary-dark); color: var(--white);
+    padding: 0.6rem 1.2rem; border-radius: 100px;
+    font-size: 0.85rem; font-weight: 600; text-decoration: none;
+    transition: all 0.2s;
+  }
+  .contact-link:hover { background: var(--primary); transform: translateY(-1px); }
+  .contact-link-outline {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    border: 2px solid var(--border); color: var(--text);
+    padding: 0.6rem 1.2rem; border-radius: 100px;
+    font-size: 0.85rem; font-weight: 600; text-decoration: none;
+    transition: all 0.2s;
+  }
+  .contact-link-outline:hover { border-color: var(--primary); color: var(--primary-dark); }
+
+  /* FRIENDLY BANNER */
+  .friendly-banner {
+    background: linear-gradient(135deg, var(--primary-dark), #0f766e);
+    border-radius: 20px; padding: 2.5rem;
+    text-align: center; margin-top: 3rem; position: relative; overflow: hidden;
+  }
+  .friendly-banner::before {
+    content: ''; position: absolute; top: -50px; right: -50px;
+    width: 200px; height: 200px;
+    background: rgba(255,255,255,0.07); border-radius: 50%;
+  }
+  .friendly-banner h3 {
+    font-family: 'Manrope', sans-serif; font-size: 1.4rem; font-weight: 800;
+    color: var(--white); margin-bottom: 0.5rem; position: relative; z-index: 1;
+  }
+  .friendly-banner p { color: rgba(255,255,255,0.7); margin-bottom: 1.5rem; position: relative; z-index: 1; }
+  .friendly-banner a {
+    display: inline-block;
+    background: var(--white); color: var(--primary-dark);
+    padding: 0.75rem 2rem; border-radius: 100px;
+    font-weight: 700; font-size: 0.95rem; text-decoration: none;
+    transition: all 0.2s; position: relative; z-index: 1;
+  }
+  .friendly-banner a:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+
+  footer {
+    background: var(--dark); padding: 2rem 5%;
+    text-align: center;
+  }
+  footer p { color: rgba(255,255,255,0.3); font-size: 0.82rem; }
+  footer a { color: var(--primary); text-decoration: none; }
+
+  @media (max-width: 700px) {
+    .quick-grid { grid-template-columns: 1fr 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .status-bar { gap: 1rem; }
+  }
+  @media (max-width: 480px) {
+    .quick-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-dot"></div>
+    BioHealth
+  </a>
+  <a href="index.html" class="nav-back">← Volver al inicio</a>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-tag">Centro de ayuda</div>
+  <h1>¿En qué podemos ayudarte?</h1>
+  <p>Encuentra respuestas rápidas o contáctanos directamente. Estamos aquí para ti.</p>
+</div>
+
+<div class="search-wrap">
+  <div class="search-box">
+    <span class="search-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </span>
+    <input type="text" placeholder="Busca tu pregunta..."/>
+  </div>
+</div>
+
+<div class="content-wrap">
+
+  <!-- STATUS -->
+  <div class="status-bar">
+    <div class="status-item">
+      <div class="status-dot"></div>
+      <span class="status-label">Estado del servicio:</span>
+      <span class="status-val">Operativo ✓</span>
+    </div>
+    <div class="status-item">
+      <span class="status-label">Tiempo de respuesta:</span>
+      <span class="status-val">Menos de 48h</span>
+    </div>
+    <div class="status-item">
+      <span class="status-label">Soporte disponible:</span>
+      <span class="status-val">Lunes – Viernes</span>
+    </div>
+  </div>
+
+  <!-- QUICK ACTIONS -->
+  <div class="section-title">Accesos rápidos</div>
+  <div class="quick-grid">
+    <a href="#faq-cuenta" class="quick-card">
+      <div class="quick-icon">🔐</div>
+      <div class="quick-h">Problemas de acceso</div>
+      <div class="quick-p">Login, contraseña y cuenta</div>
+    </a>
+    <a href="#faq-comidas" class="quick-card">
+      <div class="quick-icon">🥗</div>
+      <div class="quick-h">Registro de comidas</div>
+      <div class="quick-p">Cómo registrar tu alimentación</div>
+    </a>
+    <a href="#faq-cuenta-eliminar" class="quick-card">
+      <div class="quick-icon">🗑️</div>
+      <div class="quick-h">Eliminar cuenta</div>
+      <div class="quick-p">Cómo solicitar la baja</div>
+    </a>
+    <a href="#faq-app" class="quick-card">
+      <div class="quick-icon">📱</div>
+      <div class="quick-h">Problemas con la app</div>
+      <div class="quick-p">Errores y soluciones técnicas</div>
+    </a>
+    <a href="#faq-plan" class="quick-card">
+      <div class="quick-icon">📊</div>
+      <div class="quick-h">Mi plan nutricional</div>
+      <div class="quick-p">Dudas sobre tu dieta asignada</div>
+    </a>
+    <a href="#contacto" class="quick-card">
+      <div class="quick-icon">💬</div>
+      <div class="quick-h">Contactar soporte</div>
+      <div class="quick-p">Hablar con nuestro equipo</div>
+    </a>
+  </div>
+
+  <!-- FAQ -->
+  <div class="faq-section">
+    <div class="section-title">Preguntas frecuentes</div>
+
+    <!-- CUENTA / LOGIN -->
+    <div class="faq-category" id="faq-cuenta">
+      🔐 <span>Inicio de sesión y cuenta</span>
+      <div class="faq-category-line"></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        No puedo iniciar sesión en la app
+        <span class="faq-chevron">▼</span>
+      </button>
+      <div class="faq-answer">
+        Si tienes problemas para ingresar, sigue estos pasos:
+        <ul>
+          <li>Verifica que el correo y contraseña estén correctamente escritos (distingue mayúsculas)</li>
+          <li>Asegúrate de tener conexión a internet activa</li>
+          <li>Usa la opción <strong>"¿Olvidaste tu contraseña?"</strong> en la pantalla de login para restablecerla</li>
+          <li>Revisa que la app esté actualizada a la última versión desde el App Store</li>
+          <li>Si el problema persiste, cierra la app completamente y vuelve a abrirla</li>
+        </ul>
+        Si ninguna de estas opciones funciona, escríbenos a <a href="mailto:soporte@biohealth.app">soporte@biohealth.app</a>.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Olvidé mi contraseña, ¿cómo la recupero?
+        <span class="faq-chevron">▼</span>
+      </button>
+      <div class="faq-answer">
+        Para restablecer tu contraseña:
+        <ul>
+          <li>En la pantalla de login, toca <strong>"¿Olvidaste tu contraseña?"</strong></li>
+          <li>Ingresa el correo electrónico con el que te registraste</li>
+          <li>Recibirás un correo con un enlace para crear una nueva contraseña</li>
+          <li>El enlace expira en 30 minutos por seguridad</li>
+          <li>Revisa la carpeta de spam si no lo ves en la bandeja principal</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        ¿Cómo cambio mi correo o datos personales?
+        <span class="faq-chevron">▼</span>
+      </button>
+      <div class="faq-answer">
+        Puedes actualizar tu información personal desde: <strong>Perfil → Editar perfil</strong>. Allí podrás modificar tu nombre, teléfono y foto de perfil. Para cambios de correo electrónico, contáctanos directamente por razones de seguridad.
+      </div>
+    </div>
+
+    <!-- COMIDAS -->
+    <div class="faq-category" id="faq-comidas">
+      🥗 <span>Registro de comidas</span>
+      <div class="faq-category-line"></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        ¿Cómo registro lo que comí hoy?
+        <span class="faq-chevron">▼</span>
+      </button>
+      <div class="faq-answer">
+        Para registrar una comida:
+        <ul>
+          <li>Ve a la sección <strong>Registro</strong> desde el menú principal</li>
+          <li>Selecciona el tiempo de comida (Desayuno, Almuerzo, etc.)</li>
+          <li>Elige los alimentos de tu plan o agrega uno personalizado</li>
+          <li>Ingresa la cantidad en gramos</li>
+          <li>Puedes adjuntar una foto de tu comida (opcional)</li>
+          <li>Toca <strong>Guardar</strong></li>
+        </ul>
+        Tu nutricionista podrá ver este registro en tiempo real.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        ¿Puedo subir fotos de mis comidas?
+        <span class="faq-chevron">▼</span>
+      </button>
+      <div class="faq-answer">
+        Sí. Al registrar una comida encontrarás el ícono de cámara 📷 para adjuntar una foto desde tu galería o tomar una nueva. Las imágenes se almacenan de forma segura y son visibles para tu nutricionista. El tamaño máximo por imagen es de 10 MB.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        ¿Puedo editar o eliminar un registro de comida?
+        <span class="faq-chevron">▼</span>
+      </button>
+      <div class="faq-answer">
+        Sí. Desde el historial del día, toca el registro que deseas modificar y selecciona <strong>Editar</strong> o <strong>Eliminar</strong>. Ten en cuenta que tu nutricionista puede recibir notificación de cambios en registros recientes.
+      </div>
+    </div>
+
+    <!-- PLAN NUTRICIONAL -->
+    <div class="faq-category" id="faq-plan">
+      📊 <span>Plan nutricional</span>
+      <div class="faq-category-line"></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        No veo mi plan nutricional asignado
+        <span class="faq-chevron">▼</span>
+      </button>
+      <div class="faq-answer">
+        El plan nutricional es asignado directamente por tu nutricionista. Si no lo ves:
+        <ul>
+          <li>Verifica que tu nutricionista ya haya creado y publicado tu plan</li>
+          <li>Cierra sesión y vuelve a ingresar para recargar los datos</li>
+          <li>Asegúrate de tener conexión a internet</li>
+          <li>Contacta directamente a tu nutricionista para confirmar</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        ¿El asistente de IA reemplaza a mi nutricionista?
+        <span class="faq-chevron">▼</span>
+      </button>
+      <div class="faq-answer">
+        No. El asistente de IA es una herramienta de orientación general para responder dudas básicas sobre nutrición. <strong>No constituye diagnóstico médico ni reemplaza la consulta con tu nutricionista</strong>. Siempre consulta a tu profesional de la salud para decisiones sobre tu plan alimenticio.
+      </div>
+    </div>
+
+    <!-- ELIMINAR CUENTA -->
+    <div class="faq-category" id="faq-cuenta-eliminar">
+      🗑️ <span>Eliminación de cuenta</span>
+      <div class="faq-category-line"></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        ¿Cómo elimino mi cuenta de BioHealth?
+        <span class="faq-chevron">▼</span>
+      </button>
+      <div class="faq-answer">
+        Puedes eliminar tu cuenta de dos formas:
+        <ul>
+          <li><strong>Desde la app:</strong> Ve a <em>Ajustes → Mi cuenta → Eliminar cuenta</em> y confirma la acción.</li>
+          <li><strong>Por correo:</strong> Escribe a <a href="mailto:soporte@biohealth.app">soporte@biohealth.app</a> con el asunto "Solicitud de eliminación de cuenta" desde tu correo registrado.</li>
+        </ul>
+        <strong>Importante:</strong> La eliminación es permanente e irreversible. Todos tus datos serán borrados en un plazo máximo de 30 días.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        ¿Qué pasa con mis datos si elimino la cuenta?
+        <span class="faq-chevron">▼</span>
+      </button>
+      <div class="faq-answer">
+        Al eliminar tu cuenta se borrará permanentemente:
+        <ul>
+          <li>Tu perfil e información personal</li>
+          <li>Historial de comidas, ejercicios y progreso</li>
+          <li>Imágenes subidas</li>
+          <li>Historial del asistente de IA</li>
+        </ul>
+        Tu nutricionista dejará de tener acceso a tus datos de inmediato. Algunos registros mínimos pueden conservarse por obligación legal. Consulta nuestra <a href="privacy.html">Política de Privacidad</a> para más detalles.
+      </div>
+    </div>
+
+    <!-- APP -->
+    <div class="faq-category" id="faq-app">
+      📱 <span>Problemas técnicos con la app</span>
+      <div class="faq-category-line"></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        La app se cierra sola o no carga correctamente
+        <span class="faq-chevron">▼</span>
+      </button>
+      <div class="faq-answer">
+        Prueba estas soluciones en orden:
+        <ul>
+          <li>Cierra la app completamente y vuelve a abrirla</li>
+          <li>Verifica tu conexión a internet (cambia entre WiFi y datos móviles)</li>
+          <li>Reinicia tu dispositivo</li>
+          <li>Actualiza la app desde el App Store a la versión más reciente</li>
+          <li>Si el problema persiste, desinstala y vuelve a instalar la app (no perderás tus datos)</li>
+        </ul>
+        Si nada de esto funciona, escríbenos indicando tu modelo de iPhone y versión de iOS.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Las imágenes no cargan o tardan mucho
+        <span class="faq-chevron">▼</span>
+      </button>
+      <div class="faq-answer">
+        Las imágenes requieren una conexión estable. Si experimentas lentitud:
+        <ul>
+          <li>Verifica la velocidad de tu internet</li>
+          <li>Conecta a una red WiFi si estás en datos móviles</li>
+          <li>Cierra otras apps que consuman ancho de banda</li>
+          <li>Intenta más tarde si hay alta demanda del servicio</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        ¿Cómo reporto un error o problema en la app?
+        <span class="faq-chevron">▼</span>
+      </button>
+      <div class="faq-answer">
+        Para reportar un error, escríbenos a <a href="mailto:soporte@biohealth.app">soporte@biohealth.app</a> incluyendo:
+        <ul>
+          <li>Descripción del problema y cuándo ocurre</li>
+          <li>Modelo de tu iPhone y versión de iOS</li>
+          <li>Versión de la app (visible en Ajustes → Acerca de)</li>
+          <li>Capturas de pantalla del error si es posible</li>
+        </ul>
+        Tu reporte nos ayuda a mejorar la app para todos.
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CONTACT -->
+  <div class="contact-section" id="contacto">
+    <div class="section-title">¿No encontraste tu respuesta?</div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-icon">📧</div>
+        <div class="contact-h">Correo de soporte</div>
+        <p class="contact-p">Nuestro equipo responde dentro de las 48 horas hábiles siguientes a tu mensaje.</p>
+        <a href="mailto:soporte@biohealth.app" class="contact-link">
+          ✉️ soporte@biohealth.app
+        </a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">📄</div>
+        <div class="contact-h">Política de Privacidad</div>
+        <p class="contact-p">Información detallada sobre cómo manejamos tus datos, derechos y eliminación de cuenta.</p>
+        <a href="privacy.html" class="contact-link-outline">
+          Ver política →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FRIENDLY BANNER -->
+  <div class="friendly-banner">
+    <h3>Estamos aquí para ayudarte 🌱</h3>
+    <p>Sabemos que tu salud es lo más importante. Si tienes cualquier duda, no dudes en escribirnos. Somos un equipo real, comprometido con tu bienestar.</p>
+    <a href="mailto:soporte@biohealth.app">Escribir al equipo</a>
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2026 BioHealth. Todos los derechos reservados. |
+    <a href="index.html">Inicio</a> ·
+    <a href="privacy.html">Privacidad</a> ·
+    <a href="mailto:soporte@biohealth.app">soporte@biohealth.app</a>
+  </p>
+  <p style="margin-top:0.5rem">Esta aplicación no sustituye asesoramiento médico profesional.</p>
+</footer>
+
+<script>
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    // Close all
+    document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+    // Open clicked if it was closed
+    if (!isOpen) item.classList.add('open');
+  }
+</script>
+
+</body>
+</html>
